@@ -85,6 +85,40 @@ h2 {
     color: var(--text-color);
 }
 
+.migration-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+}
+
+.migration-notice strong {
+    font-size: 1.0625rem;
+}
+
+.migration-notice a {
+    color: var(--primary-hover);
+}
+
+.migration-notice .migration-link {
+    padding: 0.625rem 1rem;
+    border-radius: 6px;
+    background: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.migration-link:hover {
+    background: var(--primary-hover);
+}
+
 .section {
     background-color: var(--section-bg);
     padding: 1.5rem;
@@ -486,6 +520,12 @@ canvas.text-placement-mode {
 }
 
 @media (max-width: 768px) {
+    .migration-notice {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+    }
+
     .flex-container {
         flex-direction: column;
     }
@@ -543,6 +583,15 @@ body.dark-mode .main {
 body.dark-mode .section {
     background-color: var(--dark-section-bg);
     border-color: var(--dark-border);
+}
+
+body.dark-mode .migration-notice {
+    background: #172b4d;
+    border-color: #315389;
+}
+
+body.dark-mode .migration-notice div a {
+    color: #93c5fd;
 }
 
 body.dark-mode h1,

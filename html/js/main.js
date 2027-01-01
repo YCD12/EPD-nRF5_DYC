@@ -990,7 +990,11 @@ async function connect() {
       appVersion = 0x15;
     }
 
-    if (appVersion < 0x16) {
+    if (appVersion > 0x20) {
+      const tip = `检测到固件 0x${appVersion.toString(16)}，需要使用新版网页连接设备。请先断开当前连接，再点击页面顶部的“前往新版控制台”。`;
+      addLog(tip);
+      alert(tip);
+    } else if (appVersion < 0x16) {
       const oldURL = "https://tsl0922.github.io/EPD-nRF5/v1.5";
       alert("!!!注意!!!\n当前固件版本过低，可能无法正常使用部分功能，建议升级到最新版本。");
       if (confirm('是否访问旧版本上位机？')) location.href = oldURL;
